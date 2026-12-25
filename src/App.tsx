@@ -1,10 +1,12 @@
 import React from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { AppProvider, useApp } from './context/AppContext';
 import { AuthPage } from './components/AuthPage';
 import { AdminDashboard } from './components/AdminDashboard';
 import { TeacherDashboard } from './components/TeacherDashboard';
 import { StudentDashboard } from './components/StudentDashboard';
 import { ParentDashboard } from './components/ParentDashboard';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { ToastContainer } from './components/ui';
 
 const AppRouter: React.FC = () => {
@@ -33,8 +35,11 @@ const AppRouter: React.FC = () => {
 
 export default function App() {
   return (
-    <AppProvider>
-      <AppRouter />
-    </AppProvider>
+    <ErrorBoundary>
+      <AppProvider>
+        <AppRouter />
+        <Analytics />
+      </AppProvider>
+    </ErrorBoundary>
   );
 }

@@ -37,3 +37,18 @@ By default, VidyaCore runs in **Local Demo Mode** backed by `localStorage` so ev
 1. Create a Supabase project and open the **SQL Editor**.
 2. Paste and run the full contents of [`supabase/schema.sql`](./supabase/schema.sql).
 3. Copy `.env.example` to `.env` and fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` when connecting to your live backend.
+
+## Deploying to Vercel
+
+This project is pre-configured for zero-error deployment on Vercel (`vercel.json`, `.gitignore`, `.nvmrc`, chunk splitting, SPA fallback rewrites, and `@vercel/analytics`).
+
+1. Push your repo to GitHub/GitLab/Bitbucket (do **not** commit `node_modules/` or `dist/` — `.gitignore` now excludes them).
+2. Import the repository in **Vercel** — it will auto-detect **Vite**:
+   - **Install Command**: `npm ci`
+   - **Build Command**: `npm run build`
+   - **Output Directory**: `dist`
+   - **Node.js Version**: `22.x` (pinned via `.nvmrc` and `package.json`)
+3. *(Optional, for live Supabase)* In **Project Settings → Environment Variables**, add:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY`
+4. Click **Deploy**. Leave the env vars blank if you want to deploy in interactive Local Demo Mode first.
